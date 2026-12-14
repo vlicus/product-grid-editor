@@ -26,6 +26,7 @@ vi.mock('@heroui/react', () => ({
             onPress,
             isDisabled,
             'aria-label': ariaLabel,
+            isIconOnly,
             ...rest
         }) => (
             <button
@@ -35,6 +36,7 @@ vi.mock('@heroui/react', () => ({
                 onClick={isDisabled ? undefined : onPress}
                 disabled={isDisabled}
                 aria-label={ariaLabel}
+                data-icon-only={isIconOnly}
                 {...rest}
             >
                 {children}

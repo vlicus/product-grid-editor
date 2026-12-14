@@ -2,10 +2,10 @@
 
 > Production-ready product grid editor with advanced drag-and-drop, template-based layouts, real-time URL synchronization, and persistent state management.
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)](https://www.typescriptlang.org/)
-[![Vitest](https://img.shields.io/badge/Tests-119%20passing-success?logo=vitest)](https://vitest.dev/)
-[![License](https://img.shields.io/badge/License-Private-red)]()
+[![Vitest](https://img.shields.io/badge/Tests-176%20passing-success?logo=vitest)](https://vitest.dev/)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 ---
 
@@ -118,7 +118,7 @@ View and restore previously saved grids from the home page with:
 
 ### Core Framework
 
--   **[Next.js 15](https://nextjs.org/)** - React framework with App Router
+-   **[Next.js 16](https://nextjs.org/)** - React framework with App Router
 -   **[TypeScript 5](https://www.typescriptlang.org/)** - Type-safe JavaScript
 -   **[React 19](https://react.dev/)** - UI library
 
@@ -146,12 +146,13 @@ View and restore previously saved grids from the home page with:
 
 -   **[Vitest](https://vitest.dev/)** - Fast unit test framework
 -   **[Happy DOM](https://github.com/capricorn86/happy-dom)** - DOM implementation
+-   **[React Testing Library](https://testing-library.com/)** - Component rendering and queries
 -   **[@testing-library/jest-dom](https://testing-library.com/)** - Custom matchers
 
 ### Development Tools
 
 -   **[ESLint](https://eslint.org/)** - Code linting
--   **[Turbopack](https://turbo.build/)** - Fast bundler (Next.js 15)
+-   **[Turbopack](https://turbo.build/)** - Default bundler in Next.js 16
 
 ---
 
@@ -159,8 +160,8 @@ View and restore previously saved grids from the home page with:
 
 ### Prerequisites
 
--   **Node.js** 18.x or higher ([Download](https://nodejs.org/))
--   **npm** 9.x or higher (included with Node.js)
+-   **Node.js** 20.9 or higher (required by Next.js 16) ([Download](https://nodejs.org/))
+-   **npm** 10.x or higher (included with Node.js)
 
 ### Installation
 
@@ -238,16 +239,18 @@ product-grid-editor/
 │   │   │   └── useSavedGrids.ts
 │   │   ├── useGridData.ts        # Data loading & URL sync
 │   │   ├── useGridDragAndDrop.ts # Drag & drop logic
-│   │   └── useGridOperations.ts  # Save & validation
+│   │   ├── useGridOperations.ts  # Save & validation
+│   │   ├── useHydration.ts       # Client hydration guard
+│   │   └── useResponsive.ts      # Breakpoint detection
 │   │
 │   ├── lib/
 │   │   ├── api.ts                # API client (ofetch)
+│   │   ├── constants.ts          # Zoom, toast and grid constraints
 │   │   ├── config/
 │   │   │   └── theme.ts          # HeroUI theme configuration
 │   │   └── store/                # Zustand stores
 │   │       ├── gridStore.ts      # Grid state management
-│   │       ├── gridStore.test.ts # Grid store tests (28 tests)
-│   │       ├── templateStore.ts  # Template state
+│   │       ├── gridStore.test.ts # Grid store tests (24 tests)
 │   │       ├── uiStore.ts        # UI state (zoom, toasts)
 │   │       └── uiStore.test.ts   # UI store tests (33 tests)
 │   │
@@ -267,11 +270,12 @@ product-grid-editor/
 │       └── formatters.test.ts    # Formatter tests (7 tests)
 │
 ├── public/                       # Static assets
-├── .env                          # Environment variables
+├── .env.example                  # Environment variables template
 ├── package.json                  # Dependencies & scripts
 ├── tsconfig.json                 # TypeScript configuration
-├── tailwind.config.ts            # Tailwind CSS configuration
+├── postcss.config.mjs            # Tailwind CSS 4 (via PostCSS)
 ├── vitest.config.ts              # Vitest configuration
+├── vitest.setup.ts               # Global test mocks & matchers
 └── next.config.ts                # Next.js configuration
 ```
 
@@ -281,12 +285,12 @@ product-grid-editor/
 
 ### Test Coverage
 
-**119 tests, all passing ✅**
+**176 tests, all passing ✅**
 
 ```bash
-Test Files  5 passed (5)
-Tests       119 passed (119)
-Duration    ~1.3s
+Test Files  16 passed (16)
+Tests       176 passed (176)
+Duration    ~5s
 ```
 
 ### Test Files
@@ -296,12 +300,16 @@ Duration    ~1.3s
 | `utils/validation.test.ts`        | 23    | Grid validation, error handling |
 | `utils/gridUrlSerializer.test.ts` | 28    | URL parsing, serialization      |
 | `utils/formatters.test.ts`        | 7     | Data formatting                 |
-| `lib/store/gridStore.test.ts`     | 28    | State management, CRUD          |
+| `lib/store/gridStore.test.ts`     | 24    | State management, CRUD          |
 | `lib/store/uiStore.test.ts`       | 33    | UI state, toasts, zoom          |
+| `hooks/useResponsive.test.tsx`    | 5     | Breakpoint detection            |
+| `hooks/useHydratation.test.tsx`   | 1     | Hydration guard                 |
+| `app/page.test.tsx`               | 3     | Home page, navigation, loading  |
+| `components/**/*.test.tsx`        | 52    | Toolbar, rows, toasts, zoom, stats, empty state |
 
 ### Testing Strategy
 
-**Focus:** Unit testing of business logic and state management
+**Focus:** Unit testing of business logic and state management, plus component tests for the main UI pieces
 
 ✅ **What we test:**
 
@@ -309,12 +317,15 @@ Duration    ~1.3s
 -   Store mutations and side effects
 -   Business rules and constraints
 -   Edge cases and error conditions
+-   UI components with React Testing Library (rendering, props, user events)
 
 ❌ **What we skip:**
 
--   UI components (logic extracted to hooks/stores)
--   Integration tests (covered by component tests)
 -   E2E tests (out of scope)
+
+### Global Test Mocks
+
+`vitest.setup.ts` registers mocks shared by every test file: `next/navigation`, API hooks, `@dnd-kit`, the grid store and `@iconify/react`. Iconify is mocked so tests never fetch icons from the network.
 
 ### Running Tests
 
@@ -378,10 +389,6 @@ npm test -- --watch
 - Toast notifications
 - Error handling
 - Validation errors
-
-// Template Store (src/lib/store/templateStore.ts)
-- Available templates
-- Template loading state
 ```
 
 ### Data Flow
@@ -451,9 +458,9 @@ Fetch available templates.
 }
 ```
 
-#### POST `/api/grids`
+#### POST `/api/grids/[id]`
 
-Save a grid configuration.
+Save a grid configuration. Grids are kept in server memory and are lost when the server restarts. The client calls `/api/grids/id`.
 
 **Request Body:**
 
@@ -479,9 +486,9 @@ Save a grid configuration.
 }
 ```
 
-#### GET `/api/grids`
+#### GET `/api/grids/[id]`
 
-Fetch saved grids.
+Fetch all saved grids. Pass `?id=<gridId>` to fetch a single grid (404 if not found).
 
 **Response:**
 
@@ -592,7 +599,7 @@ location.reload()
 -   **XSS Protection:** React automatic escaping + HeroUI sanitization
 -   **CSRF Protection:** Next.js built-in middleware
 -   **Type Safety:** Comprehensive TypeScript coverage
--   **Input Validation:** Zod schemas for API inputs
+-   **Input Validation:** Request body checks in API routes and grid validation before saving
 -   **Dependency Audits:** Regular `npm audit` checks
 
 ---
@@ -605,7 +612,7 @@ location.reload()
 -   **Image Optimization:** Next.js Image component
 -   **Lazy Loading:** Dynamic imports for heavy components
 -   **Memoization:** `React.memo` and `useMemo` where needed
--   **Debouncing:** URL updates debounced (300ms)
+-   **Throttling:** Drag-over events throttled (50ms)
 -   **Virtual Scrolling:** Not needed (small datasets)
 
 ### Bundle Size
@@ -658,4 +665,4 @@ Key optimizations:
 
 ---
 
-**Built with ❤️ using Next.js 15 and TypeScript**
+**Built with ❤️ using Next.js 16 and TypeScript**

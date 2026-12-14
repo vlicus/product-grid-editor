@@ -93,12 +93,12 @@ export function ProductCard({
                 )}
             >
                 <CardBody className="p-0 relative">
+                    {/* No loading="lazy": HeroUI's Image then misses the load event after client navigation and stays hidden behind the skeleton */}
                     <Image
                         src={product.imageUrl}
                         alt={product.name}
                         className="w-full object-cover aspect-2/3"
                         radius="none"
-                        loading="lazy"
                     />
                 </CardBody>
                 <CardFooter className="flex flex-col items-start gap-1 p-3">

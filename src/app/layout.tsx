@@ -4,8 +4,8 @@ import { ToastContainer } from '@/components/ui/ToastContainer'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-    title: 'Acid Tango Technical Test',
-    description: 'Technical test for Acid Tango',
+    title: 'Product Grid Editor',
+    description: 'Drag-and-drop editor for building product grids with row templates',
 }
 
 export default function RootLayout({

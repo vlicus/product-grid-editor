@@ -73,12 +73,15 @@ vi.mock('@heroui/react', async (importOriginal) => {
         Button: ({
             children,
             onPress,
+            startContent,
             ...rest
         }: {
             children: React.ReactNode
             onPress: () => void
+            startContent?: React.ReactNode
         }) => (
             <button data-testid="mock-button" onClick={onPress} {...rest}>
+                {startContent}
                 {children}
             </button>
         ),

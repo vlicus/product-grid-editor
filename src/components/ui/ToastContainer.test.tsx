@@ -50,10 +50,11 @@ vi.mock('lucide-react', () => ({
 }))
 
 vi.mock('@heroui/react', () => ({
-    Button: vi.fn(({ children, onPress, 'aria-label': ariaLabel, ...rest }) => (
+    Button: vi.fn(({ children, onPress, 'aria-label': ariaLabel, isIconOnly, ...rest }) => (
         <button
             data-testid="mock-button"
             aria-label={ariaLabel}
+            data-icon-only={isIconOnly}
             onClick={onPress}
             {...rest}
         >

@@ -70,3 +70,9 @@ vi.mock('@/lib/store', () => ({
         return {}
     }),
 }))
+
+// Mock: Iconify fetches icons over the network, which happy-dom aborts on teardown (AbortError + act() noise)
+vi.mock('@iconify/react', () => ({
+    Icon: ({ icon }: { icon: string }) =>
+        React.createElement('span', { 'data-icon': icon }),
+}))

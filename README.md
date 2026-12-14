@@ -1,6 +1,6 @@
 # Product Grid Editor
 
-> Production-ready ZARA-style product grid editor with advanced drag-and-drop, template-based layouts, real-time URL synchronization, and persistent state management.
+> Production-ready product grid editor with advanced drag-and-drop, template-based layouts, real-time URL synchronization, and persistent state management.
 
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)](https://www.typescriptlang.org/)
@@ -166,8 +166,8 @@ View and restore previously saved grids from the home page with:
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/itx_tech_interview.git
-cd itx_tech_interview
+git clone https://github.com/vlicus/product-grid-editor.git
+cd product-grid-editor
 
 # Install dependencies
 npm install
@@ -198,7 +198,7 @@ npm run test:coverage # Generate coverage report
 ## 📁 Project Structure
 
 ```
-itx_tech_interview/
+product-grid-editor/
 ├── src/
 │   ├── app/                      # Next.js App Router
 │   │   ├── layout.tsx            # Root layout with providers
@@ -638,21 +638,18 @@ Key optimizations:
 
 ## 📄 License
 
-This project is part of a technical interview assessment for Acid Tango.
-
-**Status:** Private / Proprietary
+[MIT](LICENSE)
 
 ---
 
 ## 👥 Author
 
-**Samuel Cobas Ortiz** for Acid Tango
+**Samuel Cobas Ortiz**
 
 ---
 
 ## 🙏 Acknowledgments
 
--   **Acid Tango** - For the technical challenge
 -   **Vercel** - Next.js framework and deployment platform
 -   **dnd-kit** - Modern drag-and-drop library
 -   **Zustand** - Elegant state management

@@ -24,10 +24,10 @@
         "html-to-image": "^1.11.13",
         "immer": "^10.2.0",
         "lucide-react": "^0.553.0",
-        "next": "16.0.1",
+        "next": "16.5.1",
         "ofetch": "^1.5.1",
-        "react": "19.2.0",
-        "react-dom": "19.2.0",
+        "react": "19.2.9",
+        "react-dom": "19.2.9",
         "zustand": "^5.0.8"
     },
     "devDependencies": {
@@ -40,7 +40,7 @@
         "@vitest/coverage-v8": "^4.0.8",
         "@vitest/ui": "^4.0.8",
         "eslint": "^9",
-        "eslint-config-next": "16.0.1",
+        "eslint-config-next": "16.5.1",
         "happy-dom": "^20.0.10",
         "tailwindcss": "^4",
         "typescript": "^5",
